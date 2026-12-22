@@ -1,0 +1,23 @@
+name: Extract Z-void ZIP
+
+on:
+  push:
+    paths:
+      - 'Z-void-GitHub-English.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          unzip -o Z-void-GitHub-English.zip
+          git add -A
+          git commit -m "Extract Z-void source"
+          git push
