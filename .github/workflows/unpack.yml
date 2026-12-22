@@ -3,7 +3,7 @@ name: Extract Z-void ZIP
 on:
   push:
     paths:
-      - 'Z-void-GitHub-English.zip'
+      - 'Z-void-GitHub-Anglais.zip'
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
 
       - name: Extract ZIP
         run: |
-          unzip -o Z-void-GitHub-English.zip
+          unzip -o Z-void-GitHub-Anglais.zip
           git add -A
           git commit -m "Extract Z-void source"
           git push
